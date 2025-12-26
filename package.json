@@ -1,0 +1,63 @@
+{
+  "name": "codevault",
+  "displayName": "CodeVault",
+  "description": "CodeVault permite guardar, organizar y reutilizar fragmentos de código directamente en Visual Studio Code, mejorando la productividad y reduciendo la repetición de código.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "snippet-vault.saveSnippet", "title": "Guardar en CodeVault" },
+      { "command": "snippet-vault.insertSnippet", "title": "Insertar desde CodeVault" },
+      { "command": "snippet-vault.insertFromTree", "title": "Insertar snippet del TreeView" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "snippetVault",
+          "title": "Snippets",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "snippetVault": [
+        { "id": "codeVaultView", "name": "CodeVault", "icon": "resources/icon.svg" }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        { "command": "snippet-vault.saveSnippet", "when": "editorHasSelection", "group": "codevault" },
+        { "command": "snippet-vault.insertSnippet", "when": "editorTextFocus", "group": "codevault" }
+      ],
+      "view/item/context": [
+        { "command": "snippet-vault.insertFromTree", "when": "viewItem == snippetItem" }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.107.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.48.1",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
